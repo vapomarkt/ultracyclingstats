@@ -1,0 +1,25 @@
+import { NextRequest } from "next/server";
+import { getUciRankings } from "@/db/queries";
+import {
+  handleRouteError,
+  jsonOk,
+  parseOptionalInt,
+  parseOptionalString,
+} from "../_helpers";
+
+export async function GET(request: NextRequest) {
+  try {
+    const sp = request.nextUrl.searchParams;
+    const data = getUciRankings({
+      discipline: parseOptionalString(sp.get("discipline")),
+      gender: parseOptionalString(sp.get("gender")),
+      rankingType: parseOptionalString(sp.get("rankingType")),
+      search: parseOptionalString(sp.get("search")),
+      limit: parseOptionalInt(sp.get("limit")),
+      offset: parseOptionalInt(sp.get("offset")),
+    });
+    return jsonOk(data);
+  } catch (error) {
+    return handleRouteError(error, "Failed to load UCI rankings");
+  }
+}

@@ -1,0 +1,52 @@
+services:
+  ultracyclingstats:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: ultracyclingstats:latest
+    container_name: ultracyclingstats
+    restart: unless-stopped
+    init: true
+    ports:
+      - "${PORT:-3000}:3000"
+    environment:
+      NODE_ENV: production
+      HOSTNAME: "0.0.0.0"
+      PORT: "3000"
+      TZ: "${TZ:-Europe/Berlin}"
+      DATABASE_PATH: "${DATABASE_PATH:-/app/data/ultracyclingstats.db}"
+      SYNC_INTERVAL_HOURS: "${SYNC_INTERVAL_HOURS:-6}"
+      LIVE_SYNC_INTERVAL_MINUTES: "${LIVE_SYNC_INTERVAL_MINUTES:-30}"
+      DISABLE_AUTO_SYNC: "${DISABLE_AUTO_SYNC:-false}"
+      DEFAULT_TV_COUNTRY: "${DEFAULT_TV_COUNTRY:-DE}"
+      DEFAULT_LANGUAGE: "${DEFAULT_LANGUAGE:-de}"
+      NEXT_TELEMETRY_DISABLED: "1"
+    volumes:
+      # Named Docker volume (recommended default — automatic permissions)
+      - ultracyclingstats_data:/app/data
+      # Alternative bind-mount for Raspberry Pi / NAS backups:
+      # First run: mkdir -p ./data && sudo chown -R 1001:1001 ./data
+      # - ./data:/app/data
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "node",
+          "-e",
+          "fetch('http://127.0.0.1:3000/api/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))",
+        ]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+    # Optional resource guardrails for Raspberry Pi / shared NAS hosts:
+    # mem_limit: 512m
+    # cpus: "1.5"
+
+volumes:
+  ultracyclingstats_data:

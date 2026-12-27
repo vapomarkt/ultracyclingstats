@@ -1,0 +1,169 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --canvas: #f6f7f9;
+  --surface: #ffffff;
+  --surface-subtle: #f0f2f5;
+  --surface-hover: #edf1f6;
+  --border: #e2e6ec;
+  --border-strong: #cbd5e1;
+  --ink: #0f172a;
+  --ink-secondary: #475569;
+  --ink-muted: #64748b;
+  --accent: #c27803;
+  --accent-bright: #d97706;
+  --accent-soft: #fef3c7;
+  --accent-ink: #92400e;
+  --emerald: #15803d;
+  --crimson: #dc2626;
+}
+
+.dark {
+  --canvas: #0b0f14;
+  --surface: #121820;
+  --surface-subtle: #161e29;
+  --surface-hover: #1b2533;
+  --border: #243040;
+  --border-strong: #334155;
+  --ink: #e6edf3;
+  --ink-secondary: #94a3b8;
+  --ink-muted: #64748b;
+  --accent: #f59e0b;
+  --accent-bright: #fbbf24;
+  --accent-soft: rgba(245, 158, 11, 0.14);
+  --accent-ink: #fcd34d;
+  --emerald: #22c55e;
+  --crimson: #ef4444;
+}
+
+@theme inline {
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-surface-subtle: var(--surface-subtle);
+  --color-surface-hover: var(--surface-hover);
+  --color-line: var(--border);
+  --color-line-strong: var(--border-strong);
+  --color-ink: var(--ink);
+  --color-ink-secondary: var(--ink-secondary);
+  --color-ink-muted: var(--ink-muted);
+  --color-accent: var(--accent);
+  --color-accent-bright: var(--accent-bright);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-ink: var(--accent-ink);
+  --font-sans: "Inter Variable", system-ui, -apple-system, BlinkMacSystemFont,
+    "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, SFMono-Regular, Menlo,
+    Monaco, Consolas, monospace;
+}
+
+html {
+  background-color: var(--canvas);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  background-color: var(--canvas);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  min-height: 100vh;
+}
+
+/* Data-dense tabular alignment */
+.tnum {
+  font-variant-numeric: tabular-nums;
+}
+
+/* PCS-inspired compact editorial data tables */
+.ucs-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 13px;
+  line-height: 1.35;
+}
+
+.ucs-table thead th {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background-color: var(--surface-subtle);
+  color: var(--ink-secondary);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.045em;
+  text-transform: uppercase;
+  text-align: left;
+  padding: 0.45rem 0.625rem;
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+}
+
+.ucs-table tbody tr {
+  transition: background-color 110ms ease;
+}
+
+.ucs-table tbody tr:nth-child(even) {
+  background-color: color-mix(in srgb, var(--surface-subtle) 45%, var(--surface));
+}
+
+.ucs-table tbody tr:hover {
+  background-color: var(--surface-hover);
+}
+
+.ucs-table tbody td {
+  padding: 0.45rem 0.625rem;
+  border-bottom: 1px solid var(--border);
+  vertical-align: middle;
+}
+
+.ucs-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* Refined focus outlines */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+/* Subtle custom scrollbars for horizontal data tables */
+.ucs-scroll {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.ucs-scroll::-webkit-scrollbar {
+  height: 6px;
+  width: 6px;
+}
+
+.ucs-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.ucs-scroll::-webkit-scrollbar-thumb {
+  background-color: var(--border-strong);
+  border-radius: 999px;
+}
+
+/* Subtle live dot pulse (used strictly inside Live status badges) */
+@keyframes ucs-live-dot {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(0.82);
+  }
+}
+
+.ucs-live-dot {
+  animation: ucs-live-dot 1.6s ease-in-out infinite;
+}
